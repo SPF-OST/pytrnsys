@@ -214,7 +214,7 @@ FILE_PATH: /[A-Za-z0-9_\-\\:\.$]+/
 
 PORT_NAME: NAME
 
-PORT_PROPERTY: "@" ("temp" | "revtemp" | "mfr" | "cp" | "rho" | "pelsign" | "pel")
+PORT_PROPERTY: "@" ("temp" | "revtemp" | "mfr" | "cp" | "rho" | "pel")
 
 DEFAULT_VARIABLE_NAME: NAME
 

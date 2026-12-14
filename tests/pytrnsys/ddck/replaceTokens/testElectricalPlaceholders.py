@@ -5,29 +5,41 @@ import pytrnsys.utils.result as _res
 
 _DDCK = """\
 EQUATIONS 3
-PacOut = 0.95*@pelsign(Dc)*@pel(Dc)
-@pel(Ac) = -@pelsign(Ac)*PacOut
+PacOut = 0.95*@pel(Dc)
+@pel(Ac) = PacOut
 PacCheck = @pel(Ac)
 """
 
 _EXPECTED = """\
 EQUATIONS 3
-inv1PacOut = 0.95*(1)*PelPv1_inv1
-PelInv1_node1 = -(-1)*inv1PacOut
+inv1PacOut = 0.95*PelPv1_inv1
+PelInv1_node1 = inv1PacOut
 inv1PacCheck = PelInv1_node1
 """
 
 
 def testElectricalPlaceholdersAreReplacedByTheNamesOfTheElectricalConnections() -> None:
     computedNamesByPort = {
-        "Dc": {"@pel": "PelPv1_inv1", "@pelsign": "(1)"},
-        "Ac": {"@pel": "PelInv1_node1", "@pelsign": "(-1)"},
+        "Dc": {"@pel": "PelPv1_inv1"},
+        "Ac": {"@pel": "PelInv1_node1"},
     }
 
     result = _rtph.replaceTokensInString(_DDCK, "inv1", computedNamesByPort, _dv.DefaultVisibility.LOCAL)
 
     assert not _res.isError(result)
     assert _res.value(result) == _EXPECTED
+
+
+def testPelsignIsNoPlaceholder() -> None:
+    ddck = """\
+EQUATIONS 1
+PacOut = @pelsign(Dc)*@pel(Dc)
+"""
+    computedNamesByPort = {"Dc": {"@pel": "PelPv1_inv1", "@pelsign": "(1)"}}
+
+    result = _rtph.replaceTokensInString(ddck, "inv1", computedNamesByPort, _dv.DefaultVisibility.LOCAL)
+
+    assert _res.isError(result)
 
 
 def testAssignmentToElectricalPowerUsesDefaultOrIsRemovedWithoutPlaceholders() -> None:
