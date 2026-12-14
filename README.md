@@ -147,6 +147,9 @@ Run the static checks (`black`, `pylint` and `mypy`) and the unit tests:
 python .\dev-tools\devTools.py -s -u
 ```
 
+The unit tests leave untracked output files, e.g. under `tests\pytrnsys\ddck\names_in_projects\*\actual\`. To list
+them, run `git clean -nd -- tests`.
+
 
 ## About
 
