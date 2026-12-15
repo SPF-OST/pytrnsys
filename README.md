@@ -150,6 +150,39 @@ python .\dev-tools\devTools.py -s -u
 The unit tests leave untracked output files, e.g. under `tests\pytrnsys\ddck\names_in_projects\*\actual\`. To list
 them, run `git clean -nd -- tests`.
 
+#### Code style and design
+
+These rules apply to code you write or rewrite. Don't restyle existing code just for their sake.
+
+1. Import modules, not names, with `import a.b.c as _c`, or relatively with `from . import c as _c` within the same
+   package; not with `from a.b import c`. This applies to third-party packages too (e.g. `import numpy as _np`).
+   Many older modules still import otherwise: don't copy it.
+2. Extract a block into a named helper function when its name says what the block does more clearly than the code,
+   even if it's called only once, so that the caller reads as a sequence of steps at one level of abstraction. Don't
+   extract a line or two whose name would only restate the code.
+3. Give a call its own line, with its result in a variable named for what it is, rather than passing the result
+   straight into another call (e.g. `send(format(report))`). Combining results in one expression
+   (`isGiven(a) or isGiven(b)`) is fine.
+4. Group a function's lines into blocks separated by blank lines, one block per step. A block of more than about 5
+   lines is a candidate for a helper function (2).
+5. Name booleans (variables, parameters, and functions returning one) with a prefix such as `is`, `has`, `can` or
+   `shall`, e.g. `isGlobal`, not `global_`.
+6. Name things in the vocabulary of the domain (TRNSYS, ddcks, ...) or of a standard the code implements, rather than
+   inventing names.
+7. Where a word has two meanings, qualify both, at least where both meet, e.g. a Python `type` and a TRNSYS Type.
+8. Comment only what the code can't say, such as a surprise or a tricky edge case. Where a better name or a helper
+   function would say it, use that instead.
+9. Define each piece of knowledge once, in the narrowest scope that all of its users share (a function, a class, a
+   module), e.g. a mapping that two modules need in the one they both build on, not copied into each. Other code uses
+   that knowledge through its owner's interface, not by reaching into the owner's internals. Code that merely looks
+   alike isn't the same knowledge: don't merge it.
+10. Prefer spelling out a mapping in code, as calls or `if`s, over a data constant that drives the code.
+11. Never fail silently: where a value isn't what the code can handle, raise or report it, rather than pass it on, skip
+    it or fall back to a default. A fallback that is the intended behaviour is fine.
+12. Keep layers apart, each with one concern, e.g. the domain model (data and its rules), the logic on it
+    (computations, exports, persistence), and the UI that shows and edits it. A lower layer doesn't depend on a higher
+    one: the logic works on the model, not on widgets, and the model knows nothing of the UI framework.
+
 
 ## About
 
