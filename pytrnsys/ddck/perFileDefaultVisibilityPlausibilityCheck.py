@@ -28,7 +28,6 @@ class _CollectUsedTypesVisitor(_lv.Visitor_Recursive):
 
 
 _TYPE_NUMBERS_WHICH_CAN_ONLY_BE_USED_GLOBALLY = [
-    *range(1924, 1930 + 1),
     935,
     9351,
     9352,
