@@ -222,7 +222,7 @@ class CollectTokensVisitorBase(_lvis.Visitor_Recursive, _abc.ABC):
         declaredNumberOfSubtree: _lark.Tree,
         actualNumberOf: int,
     ) -> None:
-        declaredNumberOf = _vh.getChildTokenValueOrNone("POSITIVE_INT", declaredNumberOfSubtree, int)
+        declaredNumberOf = CollectTokensVisitorBase._getLiteralDeclaredNumberOfOrNone(declaredNumberOfSubtree)
         if declaredNumberOf is None:
             # If the declared number is a variable, we cannot find out whether the value of that variable
             # matches the actual number of arguments, hence we just return (i.e. pretend it does).
@@ -234,6 +234,16 @@ class CollectTokensVisitorBase(_lvis.Visitor_Recursive, _abc.ABC):
                 f"The declared number of {what} ({declaredNumberOf}) doesn't "
                 f"match the actual number of {what} ({actualNumberOf})",
             )
+
+    @staticmethod
+    def _getLiteralDeclaredNumberOfOrNone(declaredNumberOfSubtree: _lark.Tree) -> int | None:
+        # Where the grammar allows a variable as well, it wraps the literal in a `value` subtree.
+        valueSubtree = _vh.getSubtreeOrNone("value", declaredNumberOfSubtree)
+        literalParentTree = valueSubtree or declaredNumberOfSubtree
+
+        declaredNumberOf = _vh.getChildTokenValueOrNone("POSITIVE_INT", literalParentTree, int)
+
+        return declaredNumberOf
 
     @staticmethod
     def _createVariable(tree: _lark.Tree) -> Variable:
