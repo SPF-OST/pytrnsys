@@ -357,7 +357,7 @@ unitPrintPcm		! 1: Logical unit number, -
 -1     				! 4: Printing & integrating interval, h. -1 for monthly integration
 1     				! 5: Number of inputs to avoid integration, -
 1     				! 6: Output number to avoid integration
-INPUTS 11
+INPUTS 12
 Time qHeatPcm qIceFormationPcm qGainPcm QReleasePcm 	
 qCoolPcm qMeltedHxPcm sumQMeltkW qLossPcm qAcumPcm
 qIcePcm sumQhxkW
