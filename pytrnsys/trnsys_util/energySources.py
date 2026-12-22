@@ -13,8 +13,8 @@ deck when `addAutomaticEnergySources` is on:
 3. adds the totals `ES_<SOURCE>_Pf_<imp|exp>` [kW] of all known sources (0 if no ddck declares one, so that the
    conversion ddcks of `EnergySources_Library_SPF` can use all of them) and two printers: monthly the totals, the
    declarations and, for the declared sources only, the results of the conversion ddcks in the deck; hourly the
-   totals and the overall results. Printing only the declared sources keeps the deck below TRNSYS's limit of
-   750 printer inputs (`nMaxDescriptions`).
+   same without the declarations (e.g. the costs of each source over a validation window shorter than a month).
+   Printing only the declared sources keeps the deck below TRNSYS's limit of 750 printer inputs (`nMaxDescriptions`).
 """
 
 import dataclasses as _dc
@@ -206,7 +206,8 @@ def createEnergySourcesLines(
 def _getPrintedVariables(
     declarations: _tp.Sequence[Declaration], declaredTotals: _tp.Sequence[str], definedNames: _tp.AbstractSet[str]
 ) -> tuple[list[str], list[str]]:
-    """Monthly: totals, declarations and conversion results of the declared sources; hourly: totals only."""
+    """Monthly: totals, declarations and conversion results of the declared sources; hourly: the same without the
+    declarations."""
     declaredSources = list(dict.fromkeys(d.source.upper() for d in declarations))
     conversions = [
         name
@@ -217,7 +218,7 @@ def _getPrintedVariables(
     overall = [n for n in OVERALL_RESULTS if n.lower() in definedNames]
 
     monthly = [*declaredTotals, *(d.name for d in declarations), *conversions, *overall]
-    hourly = [*declaredTotals, *overall]
+    hourly = [*declaredTotals, *conversions, *overall]
     return monthly, hourly
 
 

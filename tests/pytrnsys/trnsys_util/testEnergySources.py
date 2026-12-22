@@ -134,4 +134,14 @@ def testPrintsConversionResultsOfDeclaredSourcesOnly():
         "ES_CO2_kgh",
     ]
     hourly = _getPrinterInputs(result.generatedLines, "ENERGY_SOURCES_HR")
-    assert hourly == ["TIME", "ES_SOLAR_Pf_imp", "ES_GRID_PV_Pf_exp", "ES_WOODCHIP_Pf_imp", "ES_PPE", "ES_CO2_kgh"]
+    assert hourly == [
+        "TIME",
+        "ES_SOLAR_Pf_imp",
+        "ES_GRID_PV_Pf_exp",
+        "ES_WOODCHIP_Pf_imp",
+        "ES_WOODCHIP_Mfr_kgh",
+        "ES_WOODCHIP_PPE",
+        "ES_GRID_PV_PPE",
+        "ES_PPE",
+        "ES_CO2_kgh",
+    ]
