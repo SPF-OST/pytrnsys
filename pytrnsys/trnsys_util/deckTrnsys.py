@@ -253,6 +253,7 @@ class DeckTrnsys:
 
         if _parameters != None:
             self.parameters = _parameters
+            changedKeys = set()
 
             for i in range(len(self.linesDeck)):
                 splitEquality = self.linesDeck[i].split("=")
@@ -301,9 +302,19 @@ class DeckTrnsys:
                             logger.debug("NEW LINE %s" % myNewLine)
 
                             self.linesDeck[i] = myNewLine
+                            changedKeys.add(key)
 
                 except:
                     pass
+
+            # Double check (pytrnsys_gui#657): a `deck` line whose name is not in the deck changes nothing,
+            # e.g. a typo in the name of a factor, so the deck runs with the default without a word.
+            for key in self.parameters.keys():
+                if key not in changedKeys:
+                    logger.warning(
+                        "deck %s %s: there is no variable `%s` in the deck %s, the line changes nothing"
+                        " (typo in the name?)." % (key, self.parameters[key], key, self.nameDck)
+                    )
 
             logger.debug("variation deck file at %s" % self.nameDck)
 

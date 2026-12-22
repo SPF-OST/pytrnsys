@@ -38,6 +38,7 @@ class GetConfigMixin:  # pylint: disable=too-many-instance-attributes
         self.sinkFilesToChange = []
         self.foldersForDDckVariation = []
         self.replaceLines = []
+        self.energySourceByComponent: dict[str, str] = {}  # `energySource KK1 WOODCHIP` (pytrnsys_gui#657)
 
     def addParametricVariations(self, variations):
         """
@@ -89,6 +90,7 @@ class GetConfigMixin:  # pylint: disable=too-many-instance-attributes
         self.sinkFilesToChange = []
         self.foldersForDDckVariation = []
         self.replaceLines = []
+        self.energySourceByComponent = {}
 
         for line in self.lines:
             splitLine = line.split()
@@ -120,6 +122,10 @@ class GetConfigMixin:  # pylint: disable=too-many-instance-attributes
 
             elif command == "assign":
                 self._addAssignStatement(line)
+
+            elif command == "energySource":
+                # energySource <component> <source>: source of the FUEL a multi-fuel ddck declares
+                self.energySourceByComponent[splitLine[1]] = splitLine[2]
 
             elif command == "replace":
                 splitString = line.split('$"')
