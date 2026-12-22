@@ -36,6 +36,7 @@ def createCostCalculations(
 
 
 def createCostCalculation(config: _input.Input, pathAndResult: _PathAndResult) -> CostCalculation:
+    config = config.toEur()
     values = _getValues(config, pathAndResult.result)
     output = _output.Output.createOutput(config, values)
     costCalculation = CostCalculation(pathAndResult.resultsJsonFilePath, output)

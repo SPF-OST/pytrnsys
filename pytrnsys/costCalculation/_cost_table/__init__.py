@@ -8,8 +8,8 @@ from . import _annuities as _ann
 from . import _componentGroups as _cgs
 
 
-def createLines(output: _output.Output, shallUseKCHF: bool) -> str:
-    componentRowsLines = _cgs.createLines(output.componentGroups, shallUseKCHF)
+def createLines(output: _output.Output, shallUseKEur: bool) -> str:
+    componentRowsLines = _cgs.createLines(output.componentGroups, shallUseKEur)
     annuitiesLines = _ann.createLines(output)
 
     hline = r"\hline \\ " + "\n"

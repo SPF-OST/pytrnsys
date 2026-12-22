@@ -38,23 +38,23 @@
   "averagePowerGW2500flh": 0.001120150669192557,
   "cumsum_QmismatchSourceDemand_End": -314207.45619145187,
   "energyCost": {
-    "mean": 0.09359348444308796,
+    "mean": 0.09988632277810881,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },
   "fullLoadHoursAt6MW": 466.72944549689873,
   "investment": {
-    "mean": 2115666.38055312,
+    "mean": 2257915.0272712056,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },
   "investmentPerM2": {
-    "mean": 567.3162728332725,
+    "mean": 605.4602698327346,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },
   "investmentPerMWh": {
-    "mean": 850.9744092499087,
+    "mean": 908.1904047491021,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },

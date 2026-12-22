@@ -45,12 +45,12 @@ def createLines(output: _output.Output):
     )
     lines += line + "\n"
 
-    line = rf"Present Value  & Present Value of all costs  & &&& {output.npvCost:2.2f} CHF \\"
+    line = rf"Present Value  & Present Value of all costs  & &&& {output.npvCost:2.2f} EUR \\"
     lines += line + "\n"
 
     lines += r"\hline \\ " + "\n"
 
-    line = rf" Energy Generation Costs & Using annuity: &&& {output.heatGenerationCost * 100:2.2f} " rf"& Rp./kWh \\"
+    line = rf" Energy Generation Costs & Using annuity: &&& {output.heatGenerationCost * 100:2.2f} " rf"& ct/kWh \\"
     lines += line
 
     return lines
