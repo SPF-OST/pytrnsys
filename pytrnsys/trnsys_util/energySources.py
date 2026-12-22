@@ -55,9 +55,10 @@ DIRECTIONS_BY_SOURCE: dict[str, tuple[str, ...]] = {
     "DUMMY3": (IMP, EXP),
 }
 
-# Results of the conversion ddcks of EnergySources_Library_SPF, per source and overall.
+# Results of the conversion ddcks of EnergySources_Library_SPF, per source and overall (net cost ES_Cost_EURh =
+# ES_CostImp_EURh of what is bought - ES_Rev_EURh of what is sold).
 CONVERSION_SUFFIXES = ("Mfr_kgh", "PPE", "PPEtot", "CO2_kgh", "Cost_EURh")
-OVERALL_RESULTS = ("ES_PPE", "ES_PPEtot", "ES_CO2_kgh", "ES_Cost_EURh")
+OVERALL_RESULTS = ("ES_PPE", "ES_PPEtot", "ES_CO2_kgh", "ES_Cost_EURh", "ES_CostImp_EURh", "ES_Rev_EURh")
 
 _N_VARIABLES_PER_LINE = 10
 
