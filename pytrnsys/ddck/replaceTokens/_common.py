@@ -59,6 +59,13 @@ class ComputedEnergyVariable(_tokens.Token):
             raise ValueError("""Sub-categories mustn't contain ":".""")
 
 
+@_dc.dataclass
+class ComputedEnergySourceVariable(_tokens.Token):
+    direction: str
+    source: str
+    category: str
+
+
 def createComputedVariable(tree: _lark.Tree, portProperty: str) -> ComputedVariable:
     portName = _vh.getChildTokenValue("PORT_NAME", tree, str)
     defaultVariableName = _vh.getChildTokenValueOrNone("DEFAULT_VARIABLE_NAME", tree, str)
@@ -128,6 +135,27 @@ class CollectTokensVisitorBase(_lvis.Visitor_Recursive, _abc.ABC):
         replacement = _getComputedEnergyName(computedEnergyVariable, self.componentName)
 
         self._addReplacement(computedEnergyVariable, replacement)
+
+    def computed_output_energy_source_var(self, tree: _lark.Tree) -> None:  # pylint: disable=invalid-name
+        direction = _vh.getChildTokenValue("ES_DIRECTION", tree, str)
+        source = _vh.getChildTokenValue("ES_SOURCE", tree, str)
+        category = _vh.getChildTokenValueOrNone("CATEGORY_OR_LOCAL", tree, str) or ":"
+
+        computedEnergySourceVariable = ComputedEnergySourceVariable(
+            tree.meta.line,
+            tree.meta.end_line,
+            tree.meta.column,
+            tree.meta.end_column,
+            tree.meta.start_pos,
+            tree.meta.end_pos,
+            direction,
+            source,
+            category,
+        )
+
+        replacement = getComputedEnergySourceName(computedEnergySourceVariable, self.componentName)
+
+        self._addReplacement(computedEnergySourceVariable, replacement)
 
     def local_var(self, tree: _lark.Tree) -> None:  # pylint: disable=invalid-name
         if self._defaultVisibility != DefaultVisibility.GLOBAL:
@@ -262,5 +290,17 @@ def _getComputedEnergyName(computedEnergyVariable: ComputedEnergyVariable, compo
     jointSubcategories = "".join(c for c in capitalizedSubcategories)
 
     computedName = f"{quality}Sys{direction}_{category}{jointSubcategories}"
+
+    return computedName
+
+
+def getComputedEnergySourceName(computedEnergySourceVariable: ComputedEnergySourceVariable, componentName: str) -> str:
+    """`@energysources(imp, WOODCHIP, :)` in the ddck of `KK1` -> `ES_WOODCHIP_Pf_imp_KK1`."""
+    source = computedEnergySourceVariable.source.upper()
+    direction = computedEnergySourceVariable.direction
+    variableCategory = computedEnergySourceVariable.category
+    category = componentName if variableCategory == ":" else variableCategory
+
+    computedName = f"ES_{source}_Pf_{direction}_{category}"
 
     return computedName

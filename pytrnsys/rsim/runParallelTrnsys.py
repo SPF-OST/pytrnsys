@@ -106,6 +106,7 @@ class RunParallelTrnsys(_gcm.GetConfigMixin):
         self.inputs["scaling"] = False
         self.inputs["doAutoUnitNumbering"] = True
         self.inputs["addAutomaticEnergyBalance"] = True
+        self.inputs["addAutomaticEnergySources"] = False
         self.inputs["generateUnitTypesUsed"] = True
         self.inputs["runCases"] = True
         self.inputs["runType"] = "runFromConfig"
@@ -376,6 +377,12 @@ class RunParallelTrnsys(_gcm.GetConfigMixin):
         if self.inputs["addAutomaticEnergyBalance"] == True:
             deck.addAutomaticEnergyBalancePrinters()
             deck.writeDeck()  # Deck rewritten with added printer
+
+        if self.inputs["addAutomaticEnergySources"]:
+            result = deck.addAutomaticEnergySources(self.energySourceByComponent)
+            if _res.isError(result):
+                return _res.error(result)
+            deck.writeDeck()  # Deck rewritten with the energy sources
 
         deck.analyseDck()
 

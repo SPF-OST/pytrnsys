@@ -352,11 +352,17 @@ class AutomaticWork:
         the energy balance variables.
         add_automatic_energy_balance defaults to True
 
+    add_automatic_energy_sources: bool
+        Automatically adds the totals and printers of the energy sources the ddcks declare with
+        `@energysources`, after replacing the FUEL of multi-fuel components (`energySource` lines).
+        add_automatic_energy_sources defaults to False
+
     """
 
     do_auto_unit_numbering: bool = _dc.field(default=True)
     generate_unit_types_used: bool = _dc.field(default=True)
     add_automatic_energy_balance: bool = _dc.field(default=True)
+    add_automatic_energy_sources: bool = _dc.field(default=False)
 
 
 @_dc.dataclass
@@ -552,11 +558,14 @@ class ConfigurationConverter:
         return lines
 
     def _automatic_work_lines(self, automatic_work: AutomaticWork) -> list[str]:
-        return [
+        lines = [
             self._add_bool_line("doAutoUnitNumbering", automatic_work.do_auto_unit_numbering),
             self._add_bool_line("generateUnitTypesUsed", automatic_work.generate_unit_types_used),
             self._add_bool_line("addAutomaticEnergyBalance", automatic_work.add_automatic_energy_balance),
         ]
+        if automatic_work.add_automatic_energy_sources:
+            lines.append(self._add_bool_line("addAutomaticEnergySources", True))
+        return lines
 
     def _scaling_lines(self, scaling: Scaling) -> list[str]:
         lines = [self._add_string_line("scaling", scaling.scaling)]

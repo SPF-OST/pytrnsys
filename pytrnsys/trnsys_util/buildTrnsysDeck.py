@@ -22,6 +22,7 @@ import pytrnsys.ddck.replaceTokens.withoutPlaceholders as _rtwph
 import pytrnsys.pdata.processFiles as spfUtils
 import pytrnsys.trnsys_util.deckTrnsys as deck
 import pytrnsys.trnsys_util.deckUtils as deckUtils
+import pytrnsys.trnsys_util.energySources as _es
 import pytrnsys.trnsys_util.includedDdckFile as _idf
 import pytrnsys.trnsys_util.trnsysComponent as trnsysComponent
 import pytrnsys.utils.result as _res
@@ -334,6 +335,22 @@ class BuildTrnsysDeck:
         unitId = self.unitId + 2
         lines = deckUtils.addEnergyBalanceHourlyPrinter(unitId, eBalance)
         self.deckText = self.deckText[:-4] + lines + self.deckText[-4:]
+
+    def addAutomaticEnergySources(self, energySourceByComponent: _tp.Mapping[str, str]) -> _res.Result[None]:
+        """
+        Totals and printers of the energy sources declared with @energysources (pytrnsys_gui#657), after the
+        FUEL of the multi-fuel components is replaced by the source of the run config (`energySource KK1 WOODCHIP`).
+        """
+        result = _es.addEnergySources(self.deckText, energySourceByComponent, self.unitId + 3, self.unitId + 4)
+
+        for warning in result.warnings:
+            logger.warning(warning)
+
+        if result.errors:
+            return _res.Error("Energy sources:\n" + "\n".join(result.errors))
+
+        self.deckText = result.lines[:-4] + result.generatedLines + result.lines[-4:]
+        return None
 
     def replaceLines(self, replaceList):
         """

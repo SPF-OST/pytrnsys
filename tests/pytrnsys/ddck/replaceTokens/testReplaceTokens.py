@@ -246,3 +246,32 @@ qSysOut_QSnk60TessAcum = QSnk60dQ
 """
 
         assert actualOutput == expectedOutput
+
+    @staticmethod
+    @_pt.mark.parametrize("defaultVisibility", [_dv.DefaultVisibility.LOCAL, _dv.DefaultVisibility.GLOBAL])
+    def testReplaceEnergySourceVariables(defaultVisibility: _dv.DefaultVisibility):
+        componentName = "KK1"
+        local = ":" if defaultVisibility == _dv.DefaultVisibility.GLOBAL else ""
+        inputContent = f"""\
+** outputs to energy sources
+EQUATIONS #
+@energysources(imp, FUEL, :) = {local}PFuel_kW
+@energysources(exp, GRID_PV) = {local}PelExp
+@energysources(exp, GRID_CHP, ) = {local}PelChp
+@energysources(imp, woodchip, Boiler2) = {local}PFuel_kW
+"""
+
+        result = _rtph.replaceTokensInString(inputContent, componentName, {}, defaultVisibility)
+
+        assert not _res.isError(result)
+
+        expectedOutput = """\
+** outputs to energy sources
+EQUATIONS 4
+ES_FUEL_Pf_imp_KK1 = KK1PFuel_kW
+ES_GRID_PV_Pf_exp_KK1 = KK1PelExp
+ES_GRID_CHP_Pf_exp_KK1 = KK1PelChp
+ES_WOODCHIP_Pf_imp_Boiler2 = KK1PFuel_kW
+"""
+
+        assert _res.value(result) == expectedOutput
