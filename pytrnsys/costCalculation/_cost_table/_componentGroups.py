@@ -10,14 +10,14 @@ from ..models import output as _output
 from ..models import common as _common
 
 
-def createLines(componentGroups: _output.ComponentGroups, shallUseKCHF):
+def createLines(componentGroups: _output.ComponentGroups, shallUseKEur):
     lines = ""
     for group in componentGroups.groups:
         groupLines = _createComponentGroupRowsLines(group, componentGroups.cost)
 
         lines += groupLines + r"\hline \\" + "\n"
 
-    scaleFactor = 1e-3 if shallUseKCHF else 1
+    scaleFactor = 1e-3 if shallUseKEur else 1
     totalCost = componentGroups.cost * scaleFactor
 
     line = rf" & \textbf{{Total Investment Cost}} & & & & \textbf{{{totalCost:.2f}}} (100\%) \\ "

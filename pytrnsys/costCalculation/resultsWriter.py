@@ -19,7 +19,7 @@ logger = logging.getLogger("root")
 
 
 class ResultsWriter:
-    _SHALL_USE_kCHF_FOR_TOTAL_COSTS = False
+    _SHALL_USE_kEUR_FOR_TOTAL_COSTS = False
 
     def __init__(self):
         self.method = "VDI"
@@ -33,6 +33,7 @@ class ResultsWriter:
         shallWriteReport: bool,
     ):
         resultsJsonFilePath = costCalculation.resultsJsonFilePath
+        parameters = parameters.toEur()
 
         if shallWriteReport:
             self._doPlots(costCalculation.output.componentGroups, resultsJsonFilePath)
@@ -287,13 +288,13 @@ class ResultsWriter:
         lines += line + "\n"
         line = r"\hline \\"
         lines += line + "\n"
-        line = rf"Electricity & Fix costs: {parameters.costElecFix:2.0f}  Fr. per year \\"
+        line = rf"Electricity & Fix costs: {parameters.costElecFix:2.0f} EUR per year \\"
         lines += line + "\n"
-        line = rf" & Variable costs:  {parameters.costElecKWh:2.2f} $Fr.$ $per$ $kWh$ \\"
+        line = rf" & Variable costs:  {parameters.costElecKWh:2.2f} EUR per kWh \\"
         lines += line + "\n"
         line = rf"Increase of electricity costs & {parameters.increaseElecCost * 100:2.1f} \% per year \\"
         lines += line + "\n"
-        line = rf"Electricity costs year 1 & {output.electricity.cost:2.0f} Fr. in year 1 \\"
+        line = rf"Electricity costs year 1 & {output.electricity.cost:2.0f} EUR in year 1 \\"
         lines += line + "\n"
         line = rf"Energy demand per year & {output.heatingDemandInKWh:2.0f} kWh \\"
         lines += line + "\n"
@@ -303,7 +304,7 @@ class ResultsWriter:
         doc.addTable(caption, names, units, label, lines, useFormula=True)
 
     def _addTableCosts(self, output: _output.Output, doc):
-        lines = _ct.createLines(output, self._SHALL_USE_kCHF_FOR_TOTAL_COSTS)
+        lines = _ct.createLines(output, self._SHALL_USE_kEUR_FOR_TOTAL_COSTS)
 
         caption = rf"System and Heat generation costs (all values incl. 8$\%$ VAT) "
         names = ["Group", "Component", "Costs", "Size", "LifeTime", "Total Costs"]
@@ -313,8 +314,8 @@ class ResultsWriter:
         doc.addTable(caption, names, units, label, lines, useFormula=False)
 
     def _getUnitsForAnnuityPlot(self):
-        if self._SHALL_USE_kCHF_FOR_TOTAL_COSTS:
-            units = ["", "", "[CHF]", "", "", "[kCHF]"]
+        if self._SHALL_USE_kEUR_FOR_TOTAL_COSTS:
+            units = ["", "", "[EUR]", "", "", "[kEUR]"]
         else:
-            units = ["", "", "[CHF]", "", "Years", "[CHF]"]
+            units = ["", "", "[EUR]", "", "Years", "[EUR]"]
         return units

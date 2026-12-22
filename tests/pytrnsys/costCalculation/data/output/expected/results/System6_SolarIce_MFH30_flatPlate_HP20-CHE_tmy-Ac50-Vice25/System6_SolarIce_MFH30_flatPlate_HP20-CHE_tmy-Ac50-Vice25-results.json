@@ -16,24 +16,24 @@
   "Vol_Tes1": 2.0,
   "Vol_Tes2": 1.0,
   "energyCost": {
-    "mean": 0.2683254501244515,
-    "toLowerBound": -0.006581278914560451,
-    "toUpperBound": 0.016142759601752044
+    "mean": 0.28636654228863556,
+    "toLowerBound": -0.007023776856521335,
+    "toUpperBound": 0.017228131912222056
   },
   "investment": {
-    "mean": 139017.4,
-    "toLowerBound": -5300.0,
-    "toUpperBound": 13000.0
+    "mean": 148364.3543223052,
+    "toLowerBound": -5656.350053361792,
+    "toUpperBound": 13874.066168623249
   },
   "investmentPerM2": {
-    "mean": 2780.348,
-    "toLowerBound": -106.0,
-    "toUpperBound": 260.0
+    "mean": 2967.2870864461042,
+    "toLowerBound": -113.12700106723605,
+    "toUpperBound": 277.4813233724649
   },
   "investmentPerMWh": {
-    "mean": 2829.0241646778572,
-    "toLowerBound": -107.85576534155189,
-    "toUpperBound": 264.5518772528626
+    "mean": 3019.2360348749808,
+    "toLowerBound": -115.10754038586128,
+    "toUpperBound": 282.339250003055
   },
   "renShare_Tot": 0.5819857482592277,
   "sizeHpUsed": 20.0,

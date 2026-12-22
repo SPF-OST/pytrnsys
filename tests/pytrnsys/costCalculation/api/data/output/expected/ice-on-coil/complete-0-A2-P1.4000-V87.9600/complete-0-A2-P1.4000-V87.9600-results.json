@@ -29,23 +29,23 @@
   "Vol_TesUsed": 0,
   "averagePowerGW2500flh": 0.007272302442878803,
   "energyCost": {
-    "mean": 0.12169398507746114,
+    "mean": 0.12987618471447293,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },
   "fullLoadHoursAt6MW": 3030.1260178661673,
   "investment": {
-    "mean": 24385700.994221613,
+    "mean": 26025294.55093021,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },
   "investmentPerM2": {
-    "mean": 700.6103098446982,
+    "mean": 747.7164459388453,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },
   "investmentPerMWh": {
-    "mean": 1401.2206196893965,
+    "mean": 1495.4328918776905,
     "toLowerBound": 0.0,
     "toUpperBound": 0.0
   },

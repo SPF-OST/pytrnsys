@@ -31,4 +31,4 @@ def createConfig(configFilePath: _pl.Path) -> _input.Input:
         serializedConfig = _json.load(configFile)
 
     config = _input.Input.from_dict(serializedConfig)
-    return config
+    return config.toEur()

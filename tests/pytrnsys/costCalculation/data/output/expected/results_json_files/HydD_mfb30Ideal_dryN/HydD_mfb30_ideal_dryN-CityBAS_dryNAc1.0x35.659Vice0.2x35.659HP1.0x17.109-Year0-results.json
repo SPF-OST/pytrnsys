@@ -59,25 +59,25 @@
   "case": "mfb30_ideal",
   "city": "BAS",
   "energyCost": {
-    "mean": 0.30006969885884943,
-    "toLowerBound": -0.0003428951099002653,
-    "toUpperBound": 0.0008572377747509408
+    "mean": 0.32024514285896416,
+    "toLowerBound": -0.00036594995720418133,
+    "toUpperBound": 0.0009148748930106199
   },
   "hydraulic": "HydD",
   "investment": {
-    "mean": 107633.99644999999,
-    "toLowerBound": -200.0,
-    "toUpperBound": 500.0
+    "mean": 114870.86067235857,
+    "toLowerBound": -213.44717182495515,
+    "toUpperBound": 533.6179295624315
   },
   "investmentPerM2": {
-    "mean": 3018.424421604644,
-    "toLowerBound": -5.60868224010801,
-    "toUpperBound": 14.021705600268888
+    "mean": 3221.3707807947103,
+    "toLowerBound": -5.9857868090794,
+    "toUpperBound": 14.964467022698955
   },
   "investmentPerMWh": {
-    "mean": 3024.2231266716394,
-    "toLowerBound": -5.619457097974646,
-    "toUpperBound": 14.048642744936387
+    "mean": 3227.5593667786966,
+    "toLowerBound": -5.997286123771573,
+    "toUpperBound": 14.99321530943098
   },
   "qAuxStoreDHW_KW_Apr": 0.0,
   "qAuxStoreDHW_KW_Aug": 0.0,
